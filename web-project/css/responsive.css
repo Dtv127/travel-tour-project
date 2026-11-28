@@ -1,25 +1,30 @@
 /* =====================================================
-  responsive.css - Phụ trách: Minh
-  Viết quy tắc cho: desktop (>1024px), tablet (<=1024px),
-  mobile (<=768px, <=480px).
-  Lưu ý: Vy đã viết sẵn menu hamburger tối thiểu ở cuối
-  style.css (mục 8) - Minh có thể chuyển về đây.
-  ===================================================== */
+   responsive.css - Phụ trách: Minh
+   ===================================================== */
 
-
-/* TABLET */
+/* TABLET (<= 1024px) */
 @media (max-width: 1024px) {
- /* TODO (Minh) */
+  .wrap { padding: 0 16px; }
+  .stat-row { gap: 48px; }
+  .team { gap: 24px; }
 }
 
-
-/* MOBILE */
+/* MOBILE (<= 768px) */
 @media (max-width: 768px) {
- /* TODO (Minh) */
+  .two-col { grid-template-columns: 1fr; gap: 20px; }
+  .sec { padding: 28px 0; }
+  .page-head { padding: 28px 0; }
+  .page-head h1 { font-size: 28px; }
+  .stats { padding: 24px 0; }
+  .stat-row { gap: 32px; }
+  .stat-row b { font-size: 32px; }
+  .member { width: 140px; }
 }
 
-
-/* MOBILE NHỎ */
+/* MOBILE NHỎ (<= 480px) */
 @media (max-width: 480px) {
- /* TODO (Minh) */
+  .stat-row { flex-direction: column; gap: 16px; }
+  .team { gap: 20px; }
+  .member { width: 45%; }
+  .avatar { width: 80px; height: 80px; }
 }
