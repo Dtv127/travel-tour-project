@@ -24,6 +24,11 @@
          <li><a href="contact.html" class="active">Liên hệ</a></li>
        </ul>
      </nav>
+
+     <div class="nav-auth">
+       <a href="contact.html#register" class="btn-auth btn-register">Đăng ký</a>
+       <a href="contact.html#login" class="btn-auth btn-login">Đăng nhập</a>
+     </div>
    </div>
  </header>
 
@@ -79,6 +84,7 @@
          <button type="button" class="tab-btn active" data-tab="login">Đăng nhập</button>
          <button type="button" class="tab-btn" data-tab="register">Đăng ký</button>
          <button type="button" class="tab-btn" data-tab="change-pass">Đổi mật khẩu</button>
+         <button type="button" class="tab-btn" data-tab="forgot">Quên mật khẩu</button>
        </div>
 
 
@@ -95,6 +101,7 @@
            </div>
            <button type="submit" class="btn btn-primary btn-block">Đăng nhập</button>
            <p class="msg" aria-live="polite"></p>
+           <p style="text-align:center;margin-top:12px;"><a href="#forgot" id="link-forgot">Quên mật khẩu?</a></p>
          </form>
        </div>
 
@@ -143,6 +150,36 @@
            <p class="msg" aria-live="polite"></p>
          </form>
        </div>
+
+
+       <!-- Quên mật khẩu -->
+       <div class="tab-panel" id="tab-forgot">
+         <form id="form-forgot-request" novalidate>
+           <div class="form-group">
+             <label for="fg-email">Email đã đăng ký</label>
+             <input type="email" id="fg-email" placeholder="ban@example.com" autocomplete="username">
+           </div>
+           <button type="submit" class="btn btn-primary btn-block">Gửi mã xác nhận</button>
+           <p class="msg" aria-live="polite"></p>
+         </form>
+
+         <form id="form-forgot-reset" novalidate style="display:none;margin-top:16px;">
+           <div class="form-group">
+             <label for="fg-code">Mã xác nhận (6 số)</label>
+             <input type="text" id="fg-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+           </div>
+           <div class="form-group">
+             <label for="fg-new">Mật khẩu mới (ít nhất 6 ký tự)</label>
+             <input type="password" id="fg-new" autocomplete="new-password">
+           </div>
+           <div class="form-group">
+             <label for="fg-new2">Nhập lại mật khẩu mới</label>
+             <input type="password" id="fg-new2" autocomplete="new-password">
+           </div>
+           <button type="submit" class="btn btn-primary btn-block">Đặt lại mật khẩu</button>
+           <p class="msg" aria-live="polite"></p>
+         </form>
+       </div>
      </div>
 
 
@@ -183,6 +220,8 @@
 
  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
  <script src="js/main.js"></script>
-<script src="js/nav-account.js"></script>
+ <script src="js/nav-account.js"></script>
+ <script src="js/auth.js"></script>
+ <script src="js/forgot-password.js"></script>
 </body>
 </html>
