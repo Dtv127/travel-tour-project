@@ -1,207 +1,60 @@
-/*
-@media (max-width: 900px) {
-  .ab-story { padding: 40px 20px 72px; }
-  .ab-cards { grid-template-columns: 1fr; max-width: 520px; margin-left: auto; margin-right: auto; }
-  .ab-team { flex-wrap: wrap; gap: 32px 20px; }
-  .ab-person { flex: 0 0 30%; }
-}
-@media (max-width: 560px) {
-  .ab-collage { height: 280px; }
-  .ab-photo-a { height: 180px; }
-  .ab-photo-b { height: 140px; }
-  .ab-photo-c { height: 130px; }
-  .ab-stats { padding: 64px 16px 80px; }
-  .ab-stats-row { gap: 12px; }
-  .ab-person { flex: 0 0 44%; }
-}
+/* =====================================================
+   responsive.css - Đồng bộ theo 4 mức màn hình (Bảng 6)
+   Breakpoints:
+     - Desktop lớn: >= 1400px
+     - Tablet:      <= 1024px
+     - Mobile:      <= 768px
+     - Mobile nhỏ:  <= 480px
+   ===================================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  .ab-face, .ab-face::after { transition: none; }
-}
-*/
-
-/* Chống tràn ngang trên toàn trang mobile */
 html,
 body {
   max-width: 100%;
   overflow-x: hidden;
 }
 
-/* 1. Logo 1 dòng + thu gọn nút/menu trên màn hình nhỏ */
-@media (max-width: 768px) {
-  .navbar .nav-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+/* 1. DESKTOP LỚN (>= 1400px) */
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1320px;
   }
 
-  .navbar .logo,
-  .navbar .logo span {
-    white-space: nowrap;
-    flex-shrink: 0;
-    font-size: 15px;
+  .banner h1 {
+    font-size: 4.4rem;
   }
 
-  .navbar .btn,
-  .navbar .auth-btn,
-  .navbar .btn-login,
-  .navbar .btn-register {
-    padding: 5px 10px;
-    font-size: 12px;
-    white-space: nowrap;
-    flex-shrink: 0;
+  .banner-desc {
+    font-size: 1.2rem;
   }
 }
 
-/* 2. Block điểm đến: 2 cột mỗi hàng trên điện thoại */
-@media (max-width: 768px) {
+/* 2. TABLET (<= 1024px) */
+@media (max-width: 1024px) {
+  .card-grid,
   #destination-list,
-  .destinations-grid,
-  .featured-grid,
-  .places-grid,
-  .popular-grid,
-  .home-destinations,
-  .top-destinations {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 12px;
-  }
-
-  .featured-row,
-  .destinations-row,
-  .popular-row,
-  .home-destinations .row,
-  .top-destinations .row {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    gap: 12px;
-  }
-
-  .featured-row > *,
-  .destinations-row > *,
-  .popular-row > *,
-  .home-destinations .row > *,
-  .top-destinations .row > * {
-    flex: 0 0 calc(50% - 6px) !important;
-    width: calc(50% - 6px) !important;
-    max-width: calc(50% - 6px) !important;
-    min-width: 0;
-  }
-
-  #destination-list > *,
-  .destinations-grid > *,
-  .featured-grid > *,
-  .places-grid > *,
-  .popular-grid > *,
-  .home-destinations > *,
-  .top-destinations > *,
-  .card {
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  .card-body,
-  .card-body *,
-  .card-body h3,
-  .card-body p {
-    min-width: 0;
-    overflow-wrap: break-word;
-    word-break: normal;
-  }
-}
-
-/* 3. Trang Liên hệ (contact.html): xếp dọc 1 cột (Góp ý ở trên, Tài khoản ở dưới) */
-@media (max-width: 768px) {
-  .contact-grid {
-    display: flex;
-    flex-direction: column;
+  .goal-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
   }
 
-  .contact-grid > .panel {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
   }
 
-  .tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .tabs .tab-btn {
-    flex: 1 1 auto;
-    white-space: nowrap;
-    font-size: 13px;
-    padding: 8px 10px;
-  }
-}
-
-/* 4. Phần responsive của trang Giới thiệu (.ab-*) */
-@media (max-width: 900px) {
-  .ab-story {
-    padding: 40px 20px 72px;
-  }
-  .ab-cards {
+  .contact-grid {
     grid-template-columns: 1fr;
-    max-width: 520px;
-    margin-left: auto;
-    margin-right: auto;
+    gap: 24px;
   }
-  .ab-team {
-    flex-wrap: wrap;
-    gap: 32px 20px;
-  }
-  .ab-person {
-    flex: 0 0 30%;
+
+  .team-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 560px) {
-  .ab-collage {
-    height: 280px;
-  }
-  .ab-photo-a {
-    height: 180px;
-  }
-  .ab-photo-b {
-    height: 140px;
-  }
-  .ab-photo-c {
-    height: 130px;
-  }
-  .ab-stats {
-    padding: 64px 16px 80px;
-  }
-  .ab-stats-row {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-  }
-  .ab-person {
-    flex: 0 0 44%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ab-face,
-  .ab-face::after {
-    transition: none;
-  }
-}
-
-/* Sửa lỗi reset ở đầu style.css (nếu chưa sửa): đổi "- {" thành "* {" */
-
-html,
-body {
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
+/* 3. MOBILE (<= 768px) */
 @media (max-width: 768px) {
-  /* 1. Logo 1 dòng + thu gọn 2 nút Đăng ký / Đăng nhập trên mobile */
+  /* Navbar: logo 1 dòng + thu gọn 2 nút Đăng ký / Đăng nhập */
   .nav-inner {
     gap: 8px;
   }
@@ -224,13 +77,15 @@ body {
     white-space: nowrap;
   }
 
-  /* 2. Block điểm đến ở index.html: 1 hàng chỉ có 2 block */
-  .card-grid {
+  /* Lưới điểm đến: 2 cột/hàng để chữ không bị bẻ dọc */
+  .card-grid,
+  #destination-list {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 12px;
   }
 
   .card-grid > *,
+  #destination-list > *,
   .card {
     min-width: 0;
   }
@@ -252,7 +107,21 @@ body {
     line-height: 1.45;
   }
 
-  /* 3. Trang Liên hệ: 1 cột dọc (Góp ý trên, Tài khoản dưới) */
+  .card-body *,
+  .card-body h3,
+  .card-body p {
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  /* Footer & Mục tiêu: 1 cột */
+  .footer-grid,
+  .goal-list {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  /* Trang Liên hệ: xếp 1 cột dọc (Liên hệ/Góp ý trên, Tài khoản dưới) */
   .contact-grid {
     grid-template-columns: 1fr !important;
     gap: 20px;
@@ -262,11 +131,152 @@ body {
     min-width: 0;
     padding: 20px;
   }
+
+  /* Thanh công cụ tìm kiếm & nút lọc xếp dọc */
+  .toolbar-top {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .filter-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  /* Thành viên: 2 cột */
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  /* Phần trang Giới thiệu (.ab-*) */
+  .ab-story {
+    padding: 40px 20px 72px;
+  }
+
+  .ab-cards {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ab-team {
+    flex-wrap: wrap;
+    gap: 24px 16px;
+  }
+
+  .ab-person {
+    flex: 0 0 45%;
+  }
 }
 
-/* Nếu màn hình điện thoại quá hẹp (< 360px) thì tự đổi sang 1 cột cho khỏi chật */
-@media (max-width: 360px) {
-  .card-grid {
-    grid-template-columns: 1fr !important;
+/* 4. MOBILE NHỎ (<= 480px) */
+@media (max-width: 480px) {
+  .container {
+    width: 94%;
+  }
+
+  .logo,
+  .logo span {
+    font-size: 0.95rem;
+  }
+
+  .btn-auth {
+    padding: 4px 8px;
+    font-size: 0.72rem;
+  }
+
+  .banner h1 {
+    font-size: 2rem;
+  }
+
+  .banner-desc,
+  .banner-sub {
+    font-size: 0.92rem;
+  }
+
+  .card-body {
+    padding: 10px;
+  }
+
+  .card-body h3 {
+    font-size: 0.92rem;
+  }
+
+  .card-body p {
+    font-size: 0.78rem;
+  }
+
+  /* Thành viên: 1 cột */
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Nút trong modal xếp dọc */
+  .modal-box {
+    padding: 20px 16px;
+  }
+
+  .modal-buttons {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .modal-buttons .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Thu gọn tab và chữ */
+  .tabs {
+    gap: 4px;
+  }
+
+  .tab-btn {
+    padding: 8px 8px;
+    font-size: 0.82rem;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .ab-collage {
+    height: 260px;
+  }
+
+  .ab-photo-a {
+    height: 170px;
+  }
+
+  .ab-photo-b {
+    height: 135px;
+  }
+
+  .ab-photo-c {
+    height: 125px;
+  }
+
+  .ab-stats {
+    padding: 56px 16px 72px;
+  }
+
+  .ab-stats-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .ab-person {
+    flex: 0 0 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-face,
+  .ab-face::after {
+    transition: none;
   }
 }
