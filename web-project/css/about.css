@@ -1,46 +1,308 @@
-/* ===== THÀNH VIÊN: XẾP NGANG ===== */
-main .team {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: wrap !important;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 32px;
-  margin-top: 24px;
+/* =====================================================
+   about.css - Trang Giới thiệu (Minh)
+   Giữ tone: xanh ngọc #0f766e, xanh navy #1b4a6b, cam #f97316
+   Mọi class đều bắt đầu bằng "ab-" nên không đụng style.css
+   ===================================================== */
+
+.ab {
+  --ab-teal: #0f766e;
+  --ab-teal-2: #155e75;
+  --ab-navy: #1e293b;
+  --ab-orange: #f97316;
+  --ab-bg: #f4f7f9;
+  --ab-muted: #556070;
+  --ab-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  background: var(--ab-bg);
+  color: var(--ab-navy);
+  overflow: hidden;
 }
-main .team .member {
-  width: 160px !important;
-  flex: 0 0 160px !important;
-  background: none !important;
-  box-shadow: none !important;
-  border: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  transform: none !important;
-  animation: none !important;
+
+/* ---------- Sóng chuyển tiếp ---------- */
+.ab-wave {
+  display: block;
+  width: 100%;
+  height: 60px;
+  margin-top: -59px;
+  position: relative;
+  z-index: 2;
+  fill: var(--ab-bg);
+}
+
+/* ---------- Câu chuyện (căn giữa) ---------- */
+.ab-story {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 56px 20px 96px;
   text-align: center;
 }
-main .team .avatar {
-  transform: none !important;
-  animation: none !important;
-  width: 100px;
-  height: 100px;
+
+.ab-collage {
+  position: relative;
+  height: 340px;
+  max-width: 620px;
+  margin: 0 auto 56px;
+}
+.ab-blob {
+  position: absolute;
+  inset: 8% 6% 4% 6%;
+  background: linear-gradient(135deg, var(--ab-teal), var(--ab-teal-2));
+  border-radius: 58% 42% 46% 54% / 52% 48% 52% 48%;
+  opacity: .9;
+}
+.ab-photo {
+  position: absolute;
+  margin: 0;
+  border: 6px solid #fff;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #cbd5e1, #94a3b8);
+  box-shadow: 0 18px 36px rgba(15, 50, 70, .22);
+  overflow: hidden;
+}
+.ab-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ab-photo-a { width: 50%; height: 220px; left: 2%; top: 0; transform: rotate(-4deg); }
+.ab-photo-b { width: 40%; height: 170px; right: 2%; top: 40px; transform: rotate(5deg); }
+.ab-photo-c { width: 44%; height: 160px; left: 28%; bottom: 0; transform: rotate(-1.5deg); border-color: var(--ab-orange); }
+
+.ab-kicker {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ab-orange);
+  margin-bottom: 10px;
+}
+.ab-intro h2 {
+  font-family: var(--ab-serif);
+  font-weight: 800;
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.2;
+  margin: 0 0 20px;
+  color: var(--ab-navy);
+}
+.ab-intro p {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--ab-muted);
+  margin: 0 auto 14px;
+  max-width: 62ch;
+}
+.ab-link {
+  display: inline-block;
+  margin-top: 10px;
+  padding-bottom: 4px;
+  font-weight: 700;
+  color: var(--ab-teal);
+  text-decoration: none;
+  border-bottom: 3px solid var(--ab-orange);
+}
+.ab-link:hover { color: var(--ab-teal-2); }
+.ab-link:focus-visible { outline: 3px solid var(--ab-orange); outline-offset: 4px; }
+
+/* Thẻ: mục tiêu / chức năng / công cụ */
+.ab-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+.ab-card {
+  background: #fff;
+  border-radius: 18px;
+  border-top: 4px solid var(--ab-orange);
+  padding: 30px 24px 28px;
+  box-shadow: 0 10px 30px rgba(15, 50, 70, .08);
+}
+.ab-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  margin: 0 auto 12px;
+  background: linear-gradient(140deg, var(--ab-teal), #1b4a6b);
+  color: #fff;
+  font-family: var(--ab-serif);
+  font-weight: 800;
+  font-size: 16px;
+  margin-bottom: 14px;
+}
+.ab-card h3 {
+  font-family: var(--ab-serif);
+  font-size: 22px;
+  margin: 0 0 12px;
+  color: var(--ab-navy);
+}
+.ab-card p {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--ab-muted);
+  margin: 0;
+}
+.ab-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ab-list li {
+  padding: 9px 0;
+  font-size: 15.5px;
+  color: var(--ab-muted);
+  border-bottom: 1px dashed #d5dde5;
+}
+.ab-list li:last-child { border-bottom: 0; }
+.ab-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.ab-chips span {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #e6f2f1;
+  color: var(--ab-teal);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ---------- Số liệu ---------- */
+.ab-stats {
+  position: relative;
+  background: linear-gradient(120deg, var(--ab-teal) 0%, var(--ab-teal-2) 55%, #1b4a6b 100%);
+  color: #fff;
+  padding: 88px 20px 96px;
+}
+.ab-mount {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  width: 100%; height: 110px;
+  fill: rgba(255, 255, 255, .09);
+  pointer-events: none;
+}
+.ab-stats-row {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-around;
+  gap: 32px;
+  text-align: center;
+}
+.ab-stats-row b {
+  display: block;
+  font-family: var(--ab-serif);
+  font-weight: 800;
+  font-size: clamp(52px, 8vw, 88px);
+  line-height: 1;
+  color: #fff;
+}
+.ab-stats-row div:nth-child(2) b { color: #fdba74; }
+.ab-stats-row span {
+  display: block;
+  margin-top: 10px;
+  font-size: 16px;
+  opacity: .9;
+}
+
+/* ---------- Đội ngũ ---------- */
+.ab-team-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 88px 20px 104px;
+}
+.ab-title {
+  font-family: var(--ab-serif);
+  font-weight: 800;
+  font-size: clamp(28px, 3.4vw, 40px);
+  text-align: center;
+  margin: 0 0 12px;
+  color: var(--ab-navy);
+}
+.ab-title svg {
+  display: block;
+  width: 170px;
+  height: 12px;
+  margin: 10px auto 0;
+  fill: none;
+  stroke: var(--ab-orange);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.ab-team {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+  margin-top: 56px;
+}
+.ab-person {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 200px;
+  text-align: center;
+}
+
+.ab-face {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #0f766e, #f97316) !important;
+  font-family: var(--ab-serif);
+  font-weight: 800;
+  font-size: 42px;
   color: #fff;
-  font-size: 36px;
-  font-weight: 700;
+  background: linear-gradient(140deg, var(--ab-teal), #1b4a6b);
+  transition: transform .25s ease;
 }
-main .team .avatar::before,
-main .team .avatar::after { content: none !important; }
-main .team .member h3 { font-size: 16px; margin: 0 0 4px; }
-main .team .member p { font-size: 14px; color: #666; margin: 0; }
+/* vòng cam lệch tâm */
+.ab-face::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 3px solid var(--ab-orange);
+  border-radius: 50%;
+  transform: translate(7px, 5px);
+  transition: transform .25s ease;
+}
+.ab-person:hover .ab-face { transform: translateY(-4px); }
+.ab-person:hover .ab-face::after { transform: translate(0, 0); }
 
-/* Điện thoại: 2 người một hàng */
-@media (max-width: 480px) {
-  main .team .member { width: 45% !important; flex: 0 0 45% !important; }
+.ab-person h3 {
+  font-size: 16px;
+  line-height: 1.35;
+  margin: 0 0 4px;
+  color: var(--ab-navy);
+}
+.ab-person p {
+  font-size: 14px;
+  margin: 0;
+  color: var(--ab-muted);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .ab-story { padding: 40px 20px 72px; }
+  .ab-cards { grid-template-columns: 1fr; max-width: 520px; margin-left: auto; margin-right: auto; }
+  .ab-team { flex-wrap: wrap; gap: 32px 20px; }
+  .ab-person { flex: 0 0 30%; }
+}
+@media (max-width: 560px) {
+  .ab-collage { height: 280px; }
+  .ab-photo-a { height: 180px; }
+  .ab-photo-b { height: 140px; }
+  .ab-photo-c { height: 130px; }
+  .ab-stats { padding: 64px 16px 80px; }
+  .ab-stats-row { gap: 12px; }
+  .ab-person { flex: 0 0 44%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-face, .ab-face::after { transition: none; }
 }
