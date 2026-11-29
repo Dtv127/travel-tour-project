@@ -4,12 +4,14 @@
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>Giới thiệu - Việt Nam Travel</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap&subset=vietnamese" rel="stylesheet">
  <link rel="stylesheet" href="css/style.css">
- <link rel="stylesheet" href="css/responsive.css">
  <link rel="stylesheet" href="css/about.css">
+ <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
-
 
  <!-- ========== NAVBAR (Vy - giữ nguyên) ========== -->
  <header class="navbar">
@@ -28,50 +30,104 @@
    </div>
  </header>
 
-
  <!-- ========== TIÊU ĐỀ TRANG ========== -->
-<section class="page-hero">
-  <h1>Giới thiệu</h1>
-</section>
+ <section class="page-hero">
+   <h1>Giới thiệu</h1>
+   <p>Hành trình khám phá vẻ đẹp của đất nước hình chữ S</p>
+ </section>
 
-<!-- ========== NỘI DUNG - MINH ========== -->
-<main class="section">
-  <div class="container">
+ <!-- ========== NỘI DUNG - MINH ========== -->
+ <main class="ab">
 
-    <div class="about-story">
-      <h2>Câu chuyện của chúng tôi</h2>
-      <p>Việt Nam Travel ra đời với mong muốn giới thiệu những điểm đến hấp dẫn của Việt Nam, giúp bạn dễ dàng tìm hiểu và chọn cho mình những chuyến đi đáng nhớ.</p>
-      <p>Chúng tôi hướng tới việc quảng bá các điểm đến nổi tiếng từ Bắc đến Nam.</p>
-      <p>Mỗi hành trình đều mang đến trải nghiệm du lịch độc đáo và khó quên.</p>
-    </div>
+   <!-- Sóng chuyển từ banner xuống nội dung -->
+   <svg class="ab-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+     <path d="M0,40 C240,0 480,60 720,35 C960,10 1200,55 1440,20 L1440,60 L0,60 Z"/>
+   </svg>
 
-    <div class="about-stats">
-      <div><b>4</b><span>Vùng miền</span></div>
-      <div><b id="st-tours">25</b><span>Điểm đến</span></div>
-      <div><b>5</b><span>Thành viên</span></div>
-    </div>
+   <!-- Câu chuyện: căn giữa -->
+   <section class="ab-story">
+     <div class="ab-collage" aria-hidden="true">
+       <div class="ab-blob"></div>
+       <figure class="ab-photo ab-photo-a"><img src="images/product-04.jpg" alt="" onerror="this.remove()"></figure>
+       <figure class="ab-photo ab-photo-b"><img src="images/product-01.jpg" alt="" onerror="this.remove()"></figure>
+       <figure class="ab-photo ab-photo-c"><img src="images/product-03.jpg" alt="" onerror="this.remove()"></figure>
+     </div>
 
-    <div class="section-head">
-      <h2>Thành viên thực hiện</h2>
-    </div>
-    <div class="team">
-      <div class="member"><div class="avatar">M</div><h3>Bùi Quang Minh</h3><p>Thành viên</p></div>
-      <div class="member"><div class="avatar">A</div><h3>Hà Lê Hoàng Anh</h3><p>Thành viên</p></div>
-      <div class="member"><div class="avatar">T</div><h3>Trần Nguyễn Anh Thư</h3><p>Thành viên</p></div>
-      <div class="member"><div class="avatar">T</div><h3>Nguyễn Thị Thanh Tuyền</h3><p>Thành viên</p></div>
-      <div class="member"><div class="avatar">V</div><h3>Đỗ Tường Vy</h3><p>Thành viên</p></div>
-    </div>
+     <div class="ab-intro">
+       <span class="ab-kicker">Đề tài</span>
+       <h2>Câu chuyện của chúng tôi</h2>
+       <p>Việt Nam Travel ra đời với mong muốn giới thiệu một số điểm du lịch nổi bật của Việt Nam, bên cạnh đó giúp bạn dễ dàng tìm hiểu và chọn cho mình những chuyến đi đáng nhớ.</p>
+       <a href="products.html" class="ab-link">Khám phá các điểm đến</a>
+     </div>
 
-  </div>
-</main>
-<!-- ========== HẾT PHẦN CỦA MINH ========== -->
+     <div class="ab-cards">
+       <article class="ab-card">
+         <span class="ab-num">01</span>
+         <h3>Mục tiêu</h3>
+         <p>Giới thiệu hình ảnh đẹp, thông tin ngắn gọn dễ hiểu về các điểm đến trên khắp ba miền Tổ quốc.</p>
+       </article>
+
+       <article class="ab-card">
+         <span class="ab-num">02</span>
+         <h3>Chức năng</h3>
+         <ul class="ab-list">
+           <li>Tìm kiếm điểm đến</li>
+           <li>Lọc theo vùng miền, danh mục</li>
+           <li>Thêm điểm đến mới</li>
+           <li>Gửi góp ý, đăng ký, đăng nhập</li>
+           <li>Hiển thị tốt trên mọi thiết bị</li>
+         </ul>
+       </article>
+
+       <article class="ab-card">
+         <span class="ab-num">03</span>
+         <h3>Công cụ</h3>
+         <div class="ab-chips">
+           <span>HTML5</span>
+           <span>CSS3 (animation, responsive)</span>
+           <span>JavaScript / jQuery</span>
+           <span>localStorage</span>
+         </div>
+       </article>
+     </div>
+   </section>
+
+   <!-- Số liệu -->
+   <section class="ab-stats">
+     <svg class="ab-mount" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+       <path d="M0,120 L0,80 L160,30 L300,75 L460,10 L620,70 L780,25 L940,80 L1100,20 L1260,70 L1440,35 L1440,120 Z"/>
+     </svg>
+     <div class="ab-stats-row">
+       <div><b>3</b><span>Vùng miền</span></div>
+       <div><b id="st-tours">25</b><span>Điểm đến</span></div>
+       <div><b>5</b><span>Thành viên</span></div>
+     </div>
+   </section>
+
+   <!-- Đội ngũ -->
+   <section class="ab-team-wrap">
+     <h2 class="ab-title">Thành Viên  thực hiện
+       <svg viewBox="0 0 200 12" aria-hidden="true"><path d="M2,8 C30,0 50,12 80,6 C110,0 130,12 160,6 C175,3 188,6 198,4"/></svg>
+     </h2>
+
+     <div class="ab-team">
+       <div class="ab-person"><div class="ab-face">M</div><h3>Bùi Quang Minh</h3><p>Thành viên</p></div>
+       <div class="ab-person"><div class="ab-face">A</div><h3>Hà Lê Hoàng Anh</h3><p>Thành viên</p></div>
+       <div class="ab-person"><div class="ab-face">T</div><h3>Trần Nguyễn Anh Thư</h3><p>Thành viên</p></div>
+       <div class="ab-person"><div class="ab-face">T</div><h3>Nguyễn Thị Thanh Tuyền</h3><p>Thành viên</p></div>
+       <div class="ab-person"><div class="ab-face">V</div><h3>Đỗ Tường Vy</h3><p>Thành viên</p></div>
+     </div>
+   </section>
+
+ </main>
+ <!-- ========== HẾT PHẦN CỦA MINH ========== -->
 
  <!-- ========== FOOTER (Vy - giữ nguyên) ========== -->
  <footer class="footer">
    <div class="container footer-grid">
      <div class="footer-col">
        <h4>🌏 Việt Nam Travel</h4>
-       <p>Website giới thiệu các điểm du lịch nổi tiếng của Việt Nam </p>
+       <p>Website giới thiệu các điểm du lịch nổi tiếng của Việt Nam</p>
        <p>Bài cuối kỳ môn Lập trình Web.</p>
      </div>
      <div class="footer-col">
@@ -97,11 +153,7 @@
    </div>
  </footer>
 
-
  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
  <script src="js/main.js"></script>
 </body>
 </html>
-
-
-
