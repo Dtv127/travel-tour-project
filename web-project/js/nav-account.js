@@ -11,7 +11,7 @@
 
   // Nếu biết chính xác tên khóa localStorage lưu người đang đăng nhập, điền vào đây.
   // Để trống thì script tự dò các khóa có chữ current / logged / login / session / auth.
-  var MANUAL_KEY = '';
+  var MANUAL_KEY = 'vnt_session';   // khóa do auth.js lưu
 
   var TABS = ['login', 'register', 'change-pass', 'forgot'];
 
@@ -26,21 +26,39 @@
            (u.email ? String(u.email).split('@')[0] : '');
   }
 
-  function findSession() {
-    var keys = [];
-    try {
-      keys = MANUAL_KEY
-        ? [MANUAL_KEY]
-        : Object.keys(localStorage).filter(function (k) {
-            return /current|logged|login|session|auth/i.test(k);
-          });
-    } catch (e) { return null; }
+  function stores() {
+    var list = [];
+    try { list.push(localStorage); } catch (e) {}
+    try { list.push(sessionStorage); } catch (e) {}
+    return list;
+  }
 
-    for (var i = 0; i < keys.length; i++) {
-      var v = parse(localStorage.getItem(keys[i]));
-      if (!v || v === true || v === 'true' || v === 'false' || Array.isArray(v)) continue;
-      var n = nameOf(v);
-      if (n) return { key: keys[i], name: n };
+  function isPlainObject(v) {
+    return v && typeof v === 'object' && !Array.isArray(v);
+  }
+
+  // Tìm người đang đăng nhập trong localStorage và sessionStorage.
+  // Lượt 1: khóa có tên gợi ý (current / logged / login / session / auth) hoặc MANUAL_KEY.
+  // Lượt 2: nếu chưa thấy, lấy khóa nào chứa MỘT đối tượng có email (không phải danh sách).
+  function findSession() {
+    var all = stores();
+    var pass, s, i, keys, v, n;
+
+    for (pass = 1; pass <= 2; pass++) {
+      for (s = 0; s < all.length; s++) {
+        try { keys = Object.keys(all[s]); } catch (e) { continue; }
+        if (MANUAL_KEY) keys = keys.filter(function (k) { return k === MANUAL_KEY; });
+        else if (pass === 1) keys = keys.filter(function (k) { return /current|logged|login|session|auth/i.test(k); });
+
+        for (i = 0; i < keys.length; i++) {
+          v = parse(all[s].getItem(keys[i]));
+          if (!v || v === true || v === 'true' || v === 'false' || Array.isArray(v)) continue;
+          if (pass === 2 && !(isPlainObject(v) && v.email) && !(typeof v === 'string' && v.indexOf('@') > -1)) continue;
+          n = nameOf(v);
+          if (n) return { key: keys[i], name: n, store: all[s] };
+        }
+      }
+      if (MANUAL_KEY) break;
     }
     return null;
   }
@@ -60,7 +78,7 @@
     $('<a href="#" class="btn-auth btn-register">').text('Đăng xuất')
       .on('click', function (e) {
         e.preventDefault();
-        localStorage.removeItem(session.key);
+        session.store.removeItem(session.key);
         location.href = 'index.html';
       }).appendTo($box);
   }
