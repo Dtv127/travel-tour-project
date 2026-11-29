@@ -1,3 +1,4 @@
+/*
 @media (max-width: 900px) {
   .ab-story { padding: 40px 20px 72px; }
   .ab-cards { grid-template-columns: 1fr; max-width: 520px; margin-left: auto; margin-right: auto; }
@@ -16,4 +17,256 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ab-face, .ab-face::after { transition: none; }
+}
+*/
+
+/* Chống tràn ngang trên toàn trang mobile */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* 1. Logo 1 dòng + thu gọn nút/menu trên màn hình nhỏ */
+@media (max-width: 768px) {
+  .navbar .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .navbar .logo,
+  .navbar .logo span {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 15px;
+  }
+
+  .navbar .btn,
+  .navbar .auth-btn,
+  .navbar .btn-login,
+  .navbar .btn-register {
+    padding: 5px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+
+/* 2. Block điểm đến: 2 cột mỗi hàng trên điện thoại */
+@media (max-width: 768px) {
+  #destination-list,
+  .destinations-grid,
+  .featured-grid,
+  .places-grid,
+  .popular-grid,
+  .home-destinations,
+  .top-destinations {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px;
+  }
+
+  .featured-row,
+  .destinations-row,
+  .popular-row,
+  .home-destinations .row,
+  .top-destinations .row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 12px;
+  }
+
+  .featured-row > *,
+  .destinations-row > *,
+  .popular-row > *,
+  .home-destinations .row > *,
+  .top-destinations .row > * {
+    flex: 0 0 calc(50% - 6px) !important;
+    width: calc(50% - 6px) !important;
+    max-width: calc(50% - 6px) !important;
+    min-width: 0;
+  }
+
+  #destination-list > *,
+  .destinations-grid > *,
+  .featured-grid > *,
+  .places-grid > *,
+  .popular-grid > *,
+  .home-destinations > *,
+  .top-destinations > *,
+  .card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .card-body,
+  .card-body *,
+  .card-body h3,
+  .card-body p {
+    min-width: 0;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+}
+
+/* 3. Trang Liên hệ (contact.html): xếp dọc 1 cột (Góp ý ở trên, Tài khoản ở dưới) */
+@media (max-width: 768px) {
+  .contact-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .contact-grid > .panel {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tabs .tab-btn {
+    flex: 1 1 auto;
+    white-space: nowrap;
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+}
+
+/* 4. Phần responsive của trang Giới thiệu (.ab-*) */
+@media (max-width: 900px) {
+  .ab-story {
+    padding: 40px 20px 72px;
+  }
+  .ab-cards {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .ab-team {
+    flex-wrap: wrap;
+    gap: 32px 20px;
+  }
+  .ab-person {
+    flex: 0 0 30%;
+  }
+}
+
+@media (max-width: 560px) {
+  .ab-collage {
+    height: 280px;
+  }
+  .ab-photo-a {
+    height: 180px;
+  }
+  .ab-photo-b {
+    height: 140px;
+  }
+  .ab-photo-c {
+    height: 130px;
+  }
+  .ab-stats {
+    padding: 64px 16px 80px;
+  }
+  .ab-stats-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .ab-person {
+    flex: 0 0 44%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-face,
+  .ab-face::after {
+    transition: none;
+  }
+}
+
+/* Sửa lỗi reset ở đầu style.css (nếu chưa sửa): đổi "- {" thành "* {" */
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+  /* 1. Logo 1 dòng + thu gọn 2 nút Đăng ký / Đăng nhập trên mobile */
+  .nav-inner {
+    gap: 8px;
+  }
+
+  .logo,
+  .logo span {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 1.05rem;
+  }
+
+  .nav-auth {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .btn-auth {
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  /* 2. Block điểm đến ở index.html: 1 hàng chỉ có 2 block */
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px;
+  }
+
+  .card-grid > *,
+  .card {
+    min-width: 0;
+  }
+
+  .card-img {
+    height: 140px;
+  }
+
+  .card-body {
+    padding: 12px;
+  }
+
+  .card-body h3 {
+    font-size: 1rem;
+  }
+
+  .card-body p {
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  /* 3. Trang Liên hệ: 1 cột dọc (Góp ý trên, Tài khoản dưới) */
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px;
+  }
+
+  .contact-grid > .panel {
+    min-width: 0;
+    padding: 20px;
+  }
+}
+
+/* Nếu màn hình điện thoại quá hẹp (< 360px) thì tự đổi sang 1 cột cho khỏi chật */
+@media (max-width: 360px) {
+  .card-grid {
+    grid-template-columns: 1fr !important;
+  }
 }
