@@ -1,30 +1,19 @@
-/* =====================================================
-   responsive.css - Phụ trách: Minh
-   ===================================================== */
-
-/* TABLET (<= 1024px) */
-@media (max-width: 1024px) {
-  .wrap { padding: 0 16px; }
-  .stat-row { gap: 48px; }
-  .team { gap: 24px; }
+@media (max-width: 900px) {
+  .ab-story { padding: 40px 20px 72px; }
+  .ab-cards { grid-template-columns: 1fr; max-width: 520px; margin-left: auto; margin-right: auto; }
+  .ab-team { flex-wrap: wrap; gap: 32px 20px; }
+  .ab-person { flex: 0 0 30%; }
+}
+@media (max-width: 560px) {
+  .ab-collage { height: 280px; }
+  .ab-photo-a { height: 180px; }
+  .ab-photo-b { height: 140px; }
+  .ab-photo-c { height: 130px; }
+  .ab-stats { padding: 64px 16px 80px; }
+  .ab-stats-row { gap: 12px; }
+  .ab-person { flex: 0 0 44%; }
 }
 
-/* MOBILE (<= 768px) */
-@media (max-width: 768px) {
-  .two-col { grid-template-columns: 1fr; gap: 20px; }
-  .sec { padding: 28px 0; }
-  .page-head { padding: 28px 0; }
-  .page-head h1 { font-size: 28px; }
-  .stats { padding: 24px 0; }
-  .stat-row { gap: 32px; }
-  .stat-row b { font-size: 32px; }
-  .member { width: 140px; }
-}
-
-/* MOBILE NHỎ (<= 480px) */
-@media (max-width: 480px) {
-  .stat-row { flex-direction: column; gap: 16px; }
-  .team { gap: 20px; }
-  .member { width: 45%; }
-  .avatar { width: 80px; height: 80px; }
+@media (prefers-reduced-motion: reduce) {
+  .ab-face, .ab-face::after { transition: none; }
 }
