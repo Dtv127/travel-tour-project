@@ -1,308 +1,476 @@
 <!DOCTYPE html>
 
+
 <html lang="vi">
+
 
 <head>
 
- <meta charset="UTF-8">
 
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
 
- <title>Điểm đến - Việt Nam Travel</title>
 
- <link rel="stylesheet" href="css/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
- <link rel="stylesheet" href="css/responsive.css">
+
+<title>Điểm đến - Việt Nam Travel</title>
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/bootstrap-fix.css">
+
+
+<link rel="stylesheet" href="css/responsive.css">
+
 
 </head>
+
 
 <body>
 
 
- <!-- ========== NAVBAR ========== -->
 
- <header class="navbar">
 
-   <div class="container nav-inner">
+<!-- ========== NAVBAR ========== -->
 
-     <a href="index.html" class="logo">🌏 Việt Nam <span>Travel</span></a>
 
-     <input type="checkbox" id="nav-toggle" class="nav-toggle">
+<header class="navbar">
 
-     <label for="nav-toggle" class="nav-burger" aria-label="Mở menu"><span></span></label>
 
-     <nav class="nav-menu">
+  <div class="container nav-inner">
 
-       <ul>
 
-         <li><a href="index.html">Trang chủ</a></li>
+    <a href="index.html" class="logo">🌏 Việt Nam <span>Travel</span></a>
 
-         <li><a href="about.html">Giới thiệu</a></li>
 
-         <li><a href="products.html" class="active">Điểm đến</a></li>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
 
-         <li><a href="contact.html">Liên hệ</a></li>
 
-       </ul>
+    <label for="nav-toggle" class="nav-burger" aria-label="Mở menu"><span></span></label>
 
-     </nav>
 
-   </div>
+    <nav class="nav-menu">
 
- </header>
 
+      <ul>
 
- <!-- ========== TIÊU ĐỀ TRANG ========== -->
 
- <section class="page-hero">
+        <li><a href="index.html">Trang chủ</a></li>
 
-   <h1>Tất cả điểm đến</h1>
 
-   <p>Tìm kiếm, lọc theo vùng miền hoặc danh mục và thêm điểm đến yêu thích của bạn</p>
+        <li><a href="about.html">Giới thiệu</a></li>
 
- </section>
 
+        <li><a href="products.html" class="active">Điểm đến</a></li>
 
- <!-- ========== DANH SÁCH ĐIỂM ĐẾN ========== -->
 
- <main class="section">
+        <li><a href="contact.html">Liên hệ</a></li>
 
-   <div class="container">
 
+      </ul>
 
-     <div class="toolbar">
 
-       <div class="toolbar-top">
+    </nav>
 
-         <form class="search-box" id="search-form" role="search">
 
-           <input type="search" id="search-input" placeholder="🔍 Tìm điểm đến (ví dụ: Hạ Long, biển, núi...)" aria-label="Tìm điểm đến" autocomplete="off">
+  </div>
 
-         </form>
 
-         <button type="button" class="btn btn-primary" id="btn-open-add">＋ Thêm điểm đến</button>
+</header>
 
-       </div>
 
 
-       <div class="filter-row" id="filter-region">
 
-         <span class="filter-label">Vùng miền:</span>
+<!-- ========== TIÊU ĐỀ TRANG ========== -->
 
-         <button type="button" class="filter-btn active" data-value="all">Tất cả</button>
 
-         <button type="button" class="filter-btn" data-value="Miền Bắc">Miền Bắc</button>
+<section class="page-hero">
 
-         <button type="button" class="filter-btn" data-value="Miền Trung">Miền Trung</button>
 
-         <button type="button" class="filter-btn" data-value="Tây Nguyên">Tây Nguyên</button>
+  <h1>Tất cả điểm đến</h1>
 
-         <button type="button" class="filter-btn" data-value="Miền Nam">Miền Nam</button>
 
-       </div>
+  <p>Tìm kiếm, lọc theo vùng miền hoặc danh mục và thêm điểm đến yêu thích của bạn</p>
 
 
-       <div class="filter-row" id="filter-category">
+</section>
 
-         <span class="filter-label">Danh mục:</span>
 
-         <button type="button" class="filter-btn active" data-value="all">Tất cả</button>
 
-         <button type="button" class="filter-btn" data-value="Biển đảo">Biển đảo</button>
 
-         <button type="button" class="filter-btn" data-value="Núi rừng">Núi rừng</button>
+<!-- ========== DANH SÁCH ĐIỂM ĐẾN ========== -->
 
-         <button type="button" class="filter-btn" data-value="Văn hóa – Lịch sử">Văn hóa – Lịch sử</button>
 
-         <button type="button" class="filter-btn" data-value="Sinh thái – Miệt vườn">Sinh thái – Miệt vườn</button>
+<main class="section">
 
-       </div>
 
-     </div>
+  <div class="container">
 
 
-     <p class="result-info" id="result-count" aria-live="polite"></p>
 
 
-     <div class="card-grid" id="destination-list"></div>
+    <div class="toolbar">
 
 
-     <div class="empty-msg" id="empty-msg">
+      <div class="toolbar-top">
 
-       <p>😕 Không tìm thấy điểm đến phù hợp.</p>
 
-       <button type="button" class="btn btn-primary btn-small" id="btn-reset-filter">Xóa bộ lọc</button>
+        <form class="search-box" id="search-form" role="search">
 
-     </div>
 
+          <input class="form-control" type="search" id="search-input" placeholder="🔍 Tìm điểm đến (ví dụ: Hạ Long, biển, núi...)" aria-label="Tìm điểm đến" autocomplete="off">
 
-   </div>
 
- </main>
+        </form>
 
 
- <!-- ========== MODAL THÊM ĐIỂM ĐẾN ========== -->
+        <button type="button" class="btn btn-primary" id="btn-open-add">＋ Thêm điểm đến</button>
 
- <div class="modal" id="add-modal" aria-hidden="true">
 
-   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="add-title">
+      </div>
 
-     <button type="button" class="modal-close" aria-label="Đóng">&times;</button>
 
-     <h3 id="add-title">Thêm điểm đến mới</h3>
 
 
-     <form id="add-form" novalidate>
+      <div class="filter-row" id="filter-region">
 
-       <div class="form-group">
 
-         <label for="add-name">Tên điểm đến *</label>
+        <span class="filter-label">Vùng miền:</span>
 
-         <input type="text" id="add-name" placeholder="Ví dụ: Mù Cang Chải">
 
-       </div>
+        <button type="button" class="filter-btn active" data-value="all">Tất cả</button>
 
 
-       <div class="form-group">
+        <button type="button" class="filter-btn" data-value="Miền Bắc">Miền Bắc</button>
 
-         <label for="add-region">Vùng miền *</label>
 
-         <select id="add-region">
+        <button type="button" class="filter-btn" data-value="Miền Trung">Miền Trung</button>
 
-           <option value="">-- Chọn vùng miền --</option>
 
-           <option>Miền Bắc</option>
+        <button type="button" class="filter-btn" data-value="Tây Nguyên">Tây Nguyên</button>
 
-           <option>Miền Trung</option>
 
-           <option>Tây Nguyên</option>
+        <button type="button" class="filter-btn" data-value="Miền Nam">Miền Nam</button>
 
-           <option>Miền Nam</option>
 
-         </select>
+      </div>
 
-       </div>
 
 
-       <div class="form-group">
 
-         <label for="add-category">Danh mục *</label>
+      <div class="filter-row" id="filter-category">
 
-         <select id="add-category">
 
-           <option value="">-- Chọn danh mục --</option>
+        <span class="filter-label">Danh mục:</span>
 
-           <option>Biển đảo</option>
 
-           <option>Núi rừng</option>
+        <button type="button" class="filter-btn active" data-value="all">Tất cả</button>
 
-           <option>Văn hóa – Lịch sử</option>
 
-           <option>Sinh thái – Miệt vườn</option>
+        <button type="button" class="filter-btn" data-value="Biển đảo">Biển đảo</button>
 
-         </select>
 
-       </div>
+        <button type="button" class="filter-btn" data-value="Núi rừng">Núi rừng</button>
 
 
-       <div class="form-group">
+        <button type="button" class="filter-btn" data-value="Văn hóa – Lịch sử">Văn hóa – Lịch sử</button>
 
-         <label for="add-desc">Mô tả *</label>
 
-         <textarea id="add-desc" placeholder="Giới thiệu ngắn về điểm đến (ít nhất 10 ký tự)"></textarea>
+        <button type="button" class="filter-btn" data-value="Sinh thái – Miệt vườn">Sinh thái – Miệt vườn</button>
 
-       </div>
 
+      </div>
 
-       <div class="form-group">
 
-         <label for="add-image">Ảnh (đường dẫn hoặc link, có thể bỏ trống)</label>
+    </div>
 
-         <input type="text" id="add-image" placeholder="images/ten-anh.jpg hoặc https://...">
 
-       </div>
 
 
-       <div class="modal-buttons">
+    <p class="result-info" id="result-count" aria-live="polite"></p>
 
-         <button type="button" class="btn btn-outline-dark modal-cancel">Hủy</button>
 
-         <button type="submit" class="btn btn-primary">Lưu điểm đến</button>
 
-       </div>
 
-       <p class="msg" aria-live="polite"></p>
+    <div class="card-grid" id="destination-list"></div>
 
-     </form>
 
-   </div>
 
- </div>
 
+    <div class="empty-msg" id="empty-msg">
 
- <!-- ========== FOOTER ========== -->
 
- <footer class="footer">
+      <p>😕 Không tìm thấy điểm đến phù hợp.</p>
 
-   <div class="container footer-grid">
 
-     <div class="footer-col">
+      <button type="button" class="btn btn-primary btn-small" id="btn-reset-filter">Xóa bộ lọc</button>
 
-       <h4>🌏 Việt Nam Travel</h4>
 
-       <p>Website giới thiệu các điểm du lịch nổi tiếng của Việt Nam – bài tập nhóm môn Lập trình Web.</p>
+    </div>
 
-     </div>
 
-     <div class="footer-col">
 
-       <h4>Liên kết nhanh</h4>
 
-       <ul>
+  </div>
 
-         <li><a href="index.html">Trang chủ</a></li>
 
-         <li><a href="about.html">Giới thiệu</a></li>
+</main>
 
-         <li><a href="products.html">Điểm đến</a></li>
 
-         <li><a href="contact.html">Liên hệ</a></li>
 
-       </ul>
 
-     </div>
+<!-- ========== MODAL THÊM ĐIỂM ĐẾN ========== -->
 
-     <div class="footer-col">
 
-       <h4>Liên hệ</h4>
+<div class="modal" id="add-modal" aria-hidden="true">
 
-       <ul>
 
-         <li>📍 TP. Hồ Chí Minh, Việt Nam</li>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="add-title">
 
-         <li>✉️ nhom@vietnamtravel.edu.vn</li>
 
-         <li>📞 0123 456 789</li>
+    <button type="button" class="modal-close" aria-label="Đóng">&times;</button>
 
-       </ul>
 
-     </div>
+    <h3 id="add-title">Thêm điểm đến mới</h3>
 
-   </div>
 
-   <div class="footer-bottom">
 
-     <p>&copy; 2026 Việt Nam Travel – Nhóm 5 thành viên. Bài tập môn Lập trình Web.</p>
 
-   </div>
+    <form id="add-form" novalidate>
 
- </footer>
 
+      <div class="form-group mb-3">
 
- <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
- <script src="js/main.js"></script>
+        <label class="form-label" for="add-name">Tên điểm đến *</label>
+
+
+        <input class="form-control" type="text" id="add-name" placeholder="Ví dụ: Mù Cang Chải">
+
+
+      </div>
+
+
+
+
+      <div class="form-group mb-3">
+
+
+        <label class="form-label" for="add-region">Vùng miền *</label>
+
+
+        <select class="form-select" id="add-region">
+
+
+          <option value="">-- Chọn vùng miền --</option>
+
+
+          <option>Miền Bắc</option>
+
+
+          <option>Miền Trung</option>
+
+
+          <option>Tây Nguyên</option>
+
+
+          <option>Miền Nam</option>
+
+
+        </select>
+
+
+      </div>
+
+
+
+
+      <div class="form-group mb-3">
+
+
+        <label class="form-label" for="add-category">Danh mục *</label>
+
+
+        <select class="form-select" id="add-category">
+
+
+          <option value="">-- Chọn danh mục --</option>
+
+
+          <option>Biển đảo</option>
+
+
+          <option>Núi rừng</option>
+
+
+          <option>Văn hóa – Lịch sử</option>
+
+
+          <option>Sinh thái – Miệt vườn</option>
+
+
+        </select>
+
+
+      </div>
+
+
+
+
+      <div class="form-group mb-3">
+
+
+        <label class="form-label" for="add-desc">Mô tả *</label>
+
+
+        <textarea class="form-control" id="add-desc" placeholder="Giới thiệu ngắn về điểm đến (ít nhất 10 ký tự)"></textarea>
+
+
+      </div>
+
+
+
+
+      <div class="form-group mb-3">
+
+
+        <label class="form-label" for="add-image">Ảnh (đường dẫn hoặc link, có thể bỏ trống)</label>
+
+
+        <input class="form-control" type="text" id="add-image" placeholder="images/ten-anh.jpg hoặc https://...">
+
+
+      </div>
+
+
+
+
+      <div class="modal-buttons">
+
+
+        <button type="button" class="btn btn-outline-dark modal-cancel">Hủy</button>
+
+
+        <button type="submit" class="btn btn-primary">Lưu điểm đến</button>
+
+
+      </div>
+
+
+      <p class="msg" aria-live="polite"></p>
+
+
+    </form>
+
+
+  </div>
+
+
+</div>
+
+
+
+
+<!-- ========== FOOTER ========== -->
+
+
+<footer class="footer">
+
+
+  <div class="container"><div class="row g-4">
+
+
+    <div class="footer-col col-12 col-md-4 col-lg-5">
+
+
+      <h4>🌏 Việt Nam Travel</h4>
+      <p>Website giới thiệu các điểm du lịch nổi tiếng của Việt Nam.</p>
+      <p>Bài cuối kỳ môn Lập trình Web.</p>
+
+
+    </div>
+
+
+    <div class="footer-col col-12 col-md-4 col-lg-3">
+
+
+      <h4>Liên kết nhanh</h4>
+
+
+      <ul>
+
+
+        <li><a href="index.html">Trang chủ</a></li>
+
+
+        <li><a href="about.html">Giới thiệu</a></li>
+
+
+        <li><a href="products.html">Điểm đến</a></li>
+
+
+        <li><a href="contact.html">Liên hệ</a></li>
+
+
+      </ul>
+
+
+    </div>
+
+
+    <div class="footer-col col-12 col-md-4 col-lg-4">
+
+
+      <h4>Liên hệ</h4>
+
+
+      <ul>
+
+
+        <li>📍 TP. Hồ Chí Minh, Việt Nam</li>
+
+
+        <li>✉️ nhom@vietnamtravel.edu.vn</li>
+
+
+        <li>📞 0123 456 789</li>
+
+
+      </ul>
+
+
+    </div>
+
+
+  </div>
+  </div>
+
+
+  <div class="footer-bottom">
+
+
+    <p>&copy; 2026 Việt Nam Travel – Nhóm 5 thành viên. Bài tập môn Lập trình Web.</p>
+
+
+  </div>
+
+
+</footer>
+
+
+
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script src="js/main.js"></script>
 <script src="js/nav-account.js"></script>
 </body>
 
+
 </html>
+
+
+

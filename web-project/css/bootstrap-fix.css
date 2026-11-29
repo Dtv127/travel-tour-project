@@ -1,0 +1,72 @@
+/* =====================================================
+  bootstrap-fix.css
+  Nạp SAU style.css. Giữ nguyên thiết kế của nhóm khi dùng Bootstrap 5.
+  ===================================================== */
+
+
+/* 1. Trả lại phần reset mà Bootstrap (Reboot) đã ghi đè */
+h1, h2, h3, h4, p, ul, ol, figure, label { margin: 0; }
+ul, ol { padding: 0; }
+h1, h2, h3, h4 { color: inherit; font-weight: 700; line-height: inherit; }
+h1 { font-size: 2em; }
+h2 { font-size: 1.5em; }
+h3 { font-size: 1.17em; }
+h4 { font-size: 1em; }
+
+
+/* 2. Các class trùng tên với Bootstrap */
+.navbar { padding: 0; }
+.navbar > .container { flex-wrap: nowrap; }
+.container { padding-left: 0; padding-right: 0; }
+
+
+.card { border: 0; color: inherit; }
+.card-img { border-radius: 0; }
+
+
+.btn-primary {
+ --bs-btn-color: #fff;
+ --bs-btn-bg: var(--accent);
+ --bs-btn-border-color: transparent;
+ --bs-btn-hover-color: #fff;
+ --bs-btn-hover-bg: #ff6a24;
+ --bs-btn-hover-border-color: transparent;
+ --bs-btn-active-color: #fff;
+ --bs-btn-active-bg: #ff6a24;
+ --bs-btn-active-border-color: transparent;
+}
+.btn-outline {
+ --bs-btn-color: #fff;
+ --bs-btn-hover-color: var(--primary-dark);
+ --bs-btn-hover-bg: #fff;
+ --bs-btn-hover-border-color: #fff;
+ --bs-btn-active-color: var(--primary-dark);
+ --bs-btn-active-bg: #fff;
+}
+.btn-outline-dark {
+ --bs-btn-color: var(--text);
+ --bs-btn-hover-color: var(--primary);
+ --bs-btn-hover-bg: #fff;
+ --bs-btn-hover-border-color: var(--primary);
+ --bs-btn-active-color: var(--primary);
+ --bs-btn-active-bg: #fff;
+}
+
+
+/* 3. Lưới Bootstrap: hiệu ứng thẻ hiện lần lượt */
+.row > .col:nth-child(2) .card { animation-delay: .25s; }
+.row > .col:nth-child(3) .card { animation-delay: .4s; }
+.row > .col:nth-child(4) .card { animation-delay: .55s; }
+.row > .col:nth-child(5) .card { animation-delay: .7s; }
+.row > .col:nth-child(6) .card { animation-delay: .85s; }
+
+
+/* 4. Chân trang dùng lưới Bootstrap */
+.footer > .container { padding-top: 56px; padding-bottom: 36px; }
+
+
+/* 5. Giữ mũi tên của ô chọn (style.css đè mất icon của .form-select) */
+.form-group select.form-select { -webkit-appearance: auto; appearance: auto; padding-right: 14px; }
+
+
+
